@@ -23,9 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  checks: write
-  contents: write
-  pull-requests: write
+  contents: read
 
 jobs:
   initialize:
@@ -390,6 +388,8 @@ jobs:
           path: ./*.rpm
 
   create-release:
+    permissions:
+      contents: write
     needs:
       - initialize
       - build-linux-packages
